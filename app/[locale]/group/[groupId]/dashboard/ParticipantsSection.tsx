@@ -34,6 +34,7 @@ export type ParticipantsSectionProps = {
 export const ParticipantsSection = memo(function ParticipantsSection({
   group,
   participants,
+  isOwner,
   currentParticipant,
   onRemoveParticipant,
   onResendEmail,
