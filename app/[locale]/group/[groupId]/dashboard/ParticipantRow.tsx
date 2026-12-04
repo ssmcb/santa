@@ -41,11 +41,9 @@ export const ParticipantRow = memo(function ParticipantRow({
     }
   };
 
-  // Show resend button for failed, bounced, or pending statuses
-  const canResendEmail =
-    isDrawn &&
-    onResendEmail &&
-    ['pending', 'bounced', 'failed'].includes(participant.assignmentEmailStatus);
+  // The group manager can resend the assignment email at any time after the draw,
+  // whatever its delivery status (onResendEmail is only provided to the owner)
+  const canResendEmail = isDrawn && !!onResendEmail;
 
   return (
     <TableRow>
