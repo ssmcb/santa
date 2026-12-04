@@ -114,7 +114,7 @@ export const ParticipantsSection = memo(function ParticipantsSection({
                     isDrawn={group.isDrawn}
                     isCurrentUser={participant.email === currentParticipant.email}
                     onRemove={onRemoveParticipant}
-                    onResendEmail={onResendEmail}
+                    onResendEmail={isOwner ? onResendEmail : undefined}
                     getStatusBadge={getStatusBadge}
                     removeButtonTitle={t('removeParticipant')}
                   />
